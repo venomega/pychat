@@ -1,227 +1,266 @@
+<!DOCTYPE html>
 <html>
-	<head>
-		<meta charset="UTF-8">
-		<title>My Web Page</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	</head>
+
+<head>
+	<meta charset="UTF-8">
+	<title>My Web Page</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<style>
-body {
-	background-color: #2e3436; /* Dark Gray */
-	color: #eeeeec; /* Light Gray for text */
-	font-family: sans-serif;
-	margin: 0; /* Remove default body margin */
-	padding-bottom: 70px; /* Space for the prompt container */
-}
+		body {
+			background-color: #2e3436;
+			/* Dark Gray */
+			color: #eeeeec;
+			/* Light Gray for text */
+			font-family: sans-serif;
+			margin: 0;
+			/* Remove default body margin */
+			padding-bottom: 70px;
+			/* Space for the prompt container */
+		}
 
-h1 {
-	color: #fcaf3e; /* Dark Orange for heading */
-}
+		h1 {
+			color: #fcaf3e;
+			/* Dark Orange for heading */
+		}
 
-#messagePanel {
-	padding: 10px;
-	overflow-y: auto;
-	max-height: calc(100vh - 70px); /* Adjust height to leave space for prompt */
-}
+		#messagePanel {
+			padding: 10px;
+			overflow-y: auto;
+			max-height: calc(100vh - 70px);
+			/* Adjust height to leave space for prompt */
+		}
 
-.chat-message {
-	max-width: 70%;
-	min-width: 20%;
-	width: fit-content;
-	padding: 8px 12px;
-	margin-bottom: 10px;
-	border-radius: 15px;
-	word-wrap: break-word;
-	box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-	display: inline-block;
-}
+		.chat-message {
+			max-width: 70%;
+			min-width: 20%;
+			width: fit-content;
+			padding: 8px 12px;
+			margin-bottom: 10px;
+			border-radius: 15px;
+			word-wrap: break-word;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+			display: inline-block;
+		}
 
-.sent {
-	background-color: #fcaf3e; /* Dark Orange for sent messages */
-	color: white;
-	margin-left: auto; /* Align to the right */
-	border-bottom-right-radius: 2px; /* Flat corner for the sender side */
-	float: right;
-	clear: both;
-}
+		.sent {
+			background-color: #fcaf3e;
+			/* Dark Orange for sent messages */
+			color: white;
+			margin-left: auto;
+			/* Align to the right */
+			border-bottom-right-radius: 2px;
+			/* Flat corner for the sender side */
+			float: right;
+			clear: both;
+		}
 
-.received {
-	background-color: #444; /* Darker gray for received messages */
-	color: #eeeeec;
-	margin-right: auto; /* Align to the left */
-	border-bottom-left-radius: 2px; /* Flat corner for the receiver side */
-	float: left;
-	clear: both;
-}
+		.received {
+			background-color: #444;
+			/* Darker gray for received messages */
+			color: #eeeeec;
+			margin-right: auto;
+			/* Align to the left */
+			border-bottom-left-radius: 2px;
+			/* Flat corner for the receiver side */
+			float: left;
+			clear: both;
+		}
 
-.thinking-text {
-    font-size: 0.8em;
-    color: #b0b0b0; /* Lighter gray for thinking text */
-    margin-bottom: 5px;
-    margin-left: 10px; /* Align with received messages */
-    display: none; /* Default collapsed */
-}
+		.thinking-text {
+			font-size: 0.8em;
+			color: #b0b0b0;
+			/* Lighter gray for thinking text */
+			display: none;
+			/* Default collapsed */
+		}
 
-#prompt-container {
-	position: fixed;
-	bottom: 0;
-	left: 0;
-	width: 100%;
-	background-color: #000000; /* Black */
-	padding: 10px;
-	box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	box-sizing: border-box;
-}
-#promptInput {
-	flex-grow: 1;
-	padding: 8px;
-	margin-right: 10px;
-	border: 1px solid #555; /* Darker border for input */
-	border-radius: 4px;
-	background-color: #333; /* Dark background for input */
-	color: #eeeeec; /* Light text for input */
-}
-#promptInput::placeholder {
-	color: #aaa; /* Lighter placeholder text */
-}
-#submitPrompt {
-	padding: 8px 15px;
-	background-color: #fcaf3e; /* Dark Orange */
-	color: white;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-}
-#submitPrompt:hover {
-	background-color: #e0982c; /* Slightly darker orange on hover */
-}
+		.thinking-container {
+			margin: 0 0 8px 0;
+			padding: 8px;
+			background-color: #333;
+			border-radius: 8px;
+		}
+
+		.toggle-thinking {
+			background: none;
+			border: none;
+			color: #666;
+			cursor: pointer;
+			font-size: 14px;
+			margin-bottom: 4px;
+		}
+
+		#prompt-container {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			background-color: #000000;
+			/* Black */
+			padding: 10px;
+			box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			box-sizing: border-box;
+		}
+
+		#promptInput {
+			flex-grow: 1;
+			padding: 8px;
+			margin-right: 10px;
+			border: 1px solid #555;
+			/* Darker border for input */
+			border-radius: 4px;
+			background-color: #333;
+			/* Dark background for input */
+			color: #eeeeec;
+			/* Light text for input */
+		}
+
+		#promptInput::placeholder {
+			color: #aaa;
+			/* Lighter placeholder text */
+		}
+
+		#submitPrompt {
+			padding: 8px 15px;
+			background-color: #fcaf3e;
+			/* Dark Orange */
+			color: white;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		#submitPrompt:hover {
+			background-color: #e0982c;
+			/* Slightly darker orange on hover */
+		}
 	</style>
-	<body>
-		<div id="messagePanel">
-		</div>
-		
-		<!-- Add your content here -->
-		<div id="prompt-container">
-			<form id="promptForm" style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
-				<input type="text" id="promptInput" placeholder="Enter your prompt...">
-				<button id="submitPrompt"style="font-size: 1.5em;">&#x27A4;</button>
-			</form>
-		</div>
-		
-	</body>
-	<script>
-		function focus_input() {
-			document.getElementById('promptInput').focus();
-		}
-		
-		function displayMessage(messageObject, type) {
-			const messagePanel = document.getElementById('messagePanel');
-			const messageDiv = document.createElement('div');
-			messageDiv.classList.add('chat-message', type);
-			
-						let content = messageObject.content;
-			
-						if (type === 'received') {
-							const thinkingMatch = content.match(/<think>(.*?)<\/think>/s);
-							if (thinkingMatch) {
-								const thinkingText = thinkingMatch[1].trim();
-// Create container for collapsible thinking section
-const thinkingContainer = document.createElement('div');
-thinkingContainer.style.marginBottom = '8px';
-thinkingContainer.style.padding = '8px';
-thinkingContainer.style.backgroundColor = '#333';
-thinkingContainer.style.borderRadius = '8px';
+	<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+</head>
 
-// Create toggle button
-const toggleBtn = document.createElement('button');
-toggleBtn.classList.add('toggle-thinking');
-toggleBtn.style.background = 'none';
-toggleBtn.style.border = 'none';
-toggleBtn.style.color = '#666';
-toggleBtn.style.cursor = 'pointer';
-toggleBtn.style.fontSize = '14px';
-toggleBtn.style.marginBottom = '4px';
-toggleBtn.innerHTML = '▼ Thinking'; // Default arrow
+<body>
+	<div id="messagePanel"></div>
 
-// Create thinking text div
-const thinkingDiv = document.createElement('div');
-thinkingDiv.classList.add('thinking-text');
-thinkingDiv.style.display = 'none'; // Default collapsed
-thinkingDiv.style.fontSize = '0.8em';
-thinkingDiv.style.color = '#b0b0b0';
-thinkingDiv.style.marginTop = '4px';
-thinkingDiv.textContent = thinkingText;
+	<div id="prompt-container">
+		<form id="promptForm"
+			style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
+			<input type="text" id="promptInput" placeholder="Enter your prompt...">
+			<button id="submitPrompt" style="font-size: 1.5em;">&#x27A4;</button>
+		</form>
+	</div>
 
-// Add event listener for toggle
-toggleBtn.addEventListener('click', () => {
-const isVisible = thinkingDiv.style.display === 'block';
-thinkingDiv.style.display = isVisible ? 'none' : 'block';
-toggleBtn.innerHTML = isVisible ? '▼ Thinking' : '▲ Thinking';
-});
+</body>
 
-// Append elements
-thinkingContainer.appendChild(toggleBtn);
-thinkingContainer.appendChild(thinkingDiv);
-messagePanel.appendChild(thinkingContainer);
-content = content.replace(thinkingMatch[0], '').trim(); // Remove thinking tags from main content
-							}
-						}
-						
-						messageDiv.textContent = content; // Display the content from the message object
-			messagePanel.appendChild(messageDiv);
-			messagePanel.scrollTop = messagePanel.scrollHeight; // Scroll to the bottom
-		}
-		
-		function ask(event) {
-			event.preventDefault(); // Prevent the form from submitting in the traditional way
-			const promptInput = document.getElementById('promptInput');
-			const prompt = promptInput.value.trim();
-			promptInput.value = ''; // Clear the input after submission
-			if (prompt) {
-				const userMessage = { role: 'user', content: prompt };
-				displayMessage(userMessage, 'sent'); // Display user's message object
-				// Call the Python function to handle the prompt, passing the full message object
-				pywebview.api.ask(prompt).then(function(response) {
-					displayMessage(response, 'received'); // Display AI's response object
-					pywebview.api.log('Response from Python:', response);
-				}).catch(function(error) {
-					console.error('Error:', error);
-					displayMessage({ content: 'Error: ' + error }, 'received'); // Display error message as an object
+<script>
+	function focus_input() {
+		document.getElementById('promptInput').focus();
+	}
+
+	function displayMessage(messageObject, type) {
+		const messagePanel = document.getElementById('messagePanel');
+		const messageDiv = document.createElement('div');
+		messageDiv.classList.add('chat-message', type);
+
+		let content = messageObject.content;
+
+		// Check for thinking text in received messages
+		if (type === 'received') {
+			const thinkingMatch = content.match(/<think>(.*?)<\/think>/s);
+
+			if (thinkingMatch) {
+				const thinkingText = thinkingMatch[1].trim();
+
+				// Create container for collapsible thinking section
+				const thinkingContainer = document.createElement('div');
+				thinkingContainer.classList.add('thinking-container');
+
+				// Create toggle button
+				const toggleBtn = document.createElement('button');
+				toggleBtn.classList.add('toggle-thinking');
+				toggleBtn.textContent = '▼ Thinking';
+
+				// Create thinking text div
+				const thinkingDiv = document.createElement('div');
+				thinkingDiv.classList.add('thinking-text');
+				thinkingDiv.textContent = thinkingText;
+				//thinkingDiv.style.display = 'none'; // Initially collapsed
+
+				// Add event listener for toggle
+				toggleBtn.addEventListener('click', () => {
+					const isVisible = thinkingDiv.style.display === 'block';
+					thinkingDiv.style.display = isVisible ? 'none' : 'block';
+					toggleBtn.textContent = isVisible ? '▼ Thinking' : '▲ Thinking';
 				});
-			} else {
-				alert('Please enter a prompt before submitting.');
+
+				// Append elements
+				messageDiv.appendChild(thinkingContainer);
+				thinkingContainer.appendChild(toggleBtn);
+				thinkingContainer.appendChild(thinkingDiv);
+
+				// Remove thinking text from content
+				content = content.replace(thinkingMatch[0], '').trim();
 			}
-			focus_input(); 
 		}
-		focus_input(); 
-	
-		document.getElementById('promptInput').addEventListener('keydown', function(event) {
-			if (event.key === 'Enter' && !event.shiftKey) {
-				event.preventDefault(); // Prevent default behavior (e.g., new line in textarea)
-				document.getElementById('submitPrompt').click();
-			}
-		});
-	
-		document.getElementById('promptForm').addEventListener('submit', ask);
-	
-		window.addEventListener('pywebviewready', function() {
-			pywebview.api.get_env_variable('OPENROUTER_API_KEY').then(function(result) {
-				const envVarDisplay = document.createElement('p');
-				if (!result) {
-					envVarDisplay.textContent = `La variable de entorno MY_ENV_VAR no está definida.`;
-					alert( `La variable de entorno MY_ENV_VAR no está definida.`);
-				}
-				document.body.appendChild(envVarDisplay);
-			
-				// Add example messages as JSON objects
-				//displayMessage({ role: 'assistant', content: '¡Hola! ¿Cómo puedo ayudarte hoy?' }, 'received');
-				//displayMessage({ role: 'user', content: 'Me gustaría saber más sobre tu funcionalidad.' }, 'sent');
-				//displayMessage({ role: 'assistant', content: 'Soy un asistente de IA diseñado para ayudarte con diversas tareas. ¿Tienes alguna pregunta específica?' }, 'received');
+
+		// Set the message content
+		content = content.replace(/\n/g, '<br>');
+		messageDiv.innerHTML = marked.parse(content);
+		messagePanel.appendChild(messageDiv);
+		messagePanel.scrollTop = messagePanel.scrollHeight; // Scroll to the bottom
+	}
+
+	function ask(event) {
+		event.preventDefault(); // Prevent the form from submitting in the traditional way
+		const promptInput = document.getElementById('promptInput');
+		const prompt = promptInput.value.trim();
+		promptInput.value = ''; // Clear the input after submission
+		if (prompt) {
+			const userMessage = { role: 'user', content: prompt };
+			displayMessage(userMessage, 'sent'); // Display user's message
+			// Call the Python function to handle the prompt
+			pywebview.api.ask(prompt).then(function (response) {
+				displayMessage(response, 'received'); // Display AI's response
+				pywebview.api.log('Response from Python:', response);
+			}).catch(function (error) {
+				console.error('Error:', error);
+				displayMessage({ content: 'Error: ' + error }, 'received'); // Display error message
 			});
+		} else {
+			alert('Please enter a prompt before submitting.');
+		}
+		focus_input();
+	}
+
+
+	document.getElementById('promptInput').addEventListener('keydown', function (event) {
+		if (event.key === 'Enter' && !event.shiftKey) {
+			event.preventDefault(); // Prevent default behavior (e.g., new line in textarea)
+			document.getElementById('submitPrompt').click();
+		}
+	});
+
+	document.getElementById('promptForm').addEventListener('submit', ask);
+
+	window.addEventListener('pywebviewready', function () {
+		pywebview.api.get_env_variable('OPENROUTER_API_KEY').then(function (result) {
+			const envVarDisplay = document.createElement('p');
+			if (!result) {
+				envVarDisplay.textContent = `La variable de entorno MY_ENV_VAR no está definida.`;
+				alert(`La variable de entorno MY_ENV_VAR no está definida.`);
+			}
+			document.body.appendChild(envVarDisplay);
+
+			// Example messages (commented out)
+			// displayMessage({ role: 'assistant', content: '¡Hola! ¿Cómo puedo ayudarte hoy?' }, 'received');
+			// displayMessage({ role: 'user', content: 'Me gustaría saber más sobre tu funcionalidad.' }, 'sent');
+			// displayMessage({ role: 'assistant', content: 'Soy un asistente de IA diseñado para ayudarte con diversas tareas.' }, 'received');
 		});
-	</script>
-	
+	});
+
+	focus_input();
+</script>
 
 </html>
